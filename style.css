@@ -1,10 +1,16 @@
 :root {
   --bg: #000000;
-  --card: #0d0d10;
-  --border: #222228;
+  --card: #0b0b0e;
+  --panel: #111116;
+  --border: #23232b;
   --text: #f5f5f7;
-  --muted: #9a9aa6;
+  --muted: #9a9aa8;
   --accent: #2563eb;
+  --plus: #eab308;
+  --plat: #60a5fa;
+  --gold: #facc15;
+  --silver: #cbd5e1;
+  --bronze: #d97706;
 }
 
 * {
@@ -24,18 +30,18 @@ body {
 
 .container {
   width: 100%;
-  max-width: 540px;
+  max-width: 580px;
 }
 
 h1 {
   margin: 0 0 6px;
-  font-size: 1.6rem;
+  font-size: 1.65rem;
 }
 
 .subtitle {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .search-box {
@@ -63,21 +69,38 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  opacity: 0.92;
-}
-
 .status {
-  min-height: 22px;
-  margin: 12px 0;
+  min-height: 20px;
+  margin: 12px 0 8px;
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+.matches-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.match-btn {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.match-btn.active {
+  border-color: var(--accent);
+  background: rgba(37, 99, 235, 0.2);
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 18px;
 }
 
@@ -92,29 +115,53 @@ button:hover {
 }
 
 .avatar {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   object-fit: cover;
-  background: #18181d;
-  border: 1px solid var(--border);
+  background: var(--panel);
+  border: 2px solid var(--border);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+}
+
+.plus-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  background: rgba(234, 179, 8, 0.14);
+  color: var(--plus);
+}
+
+.plus-badge.inactive {
+  border-color: var(--border);
+  background: var(--panel);
+  color: var(--muted);
 }
 
 .muted {
   color: var(--muted);
   margin: 4px 0 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .bio {
   margin: 14px 0;
-  font-size: 0.95rem;
-  line-height: 1.4;
+  font-size: 0.94rem;
+  line-height: 1.45;
 }
 
 .info-grid {
@@ -124,7 +171,7 @@ h2 {
 }
 
 .info-item {
-  background: #070709;
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 12px;
@@ -133,12 +180,8 @@ h2 {
   gap: 4px;
 }
 
-.info-item.full {
-  grid-column: 1 / -1;
-}
-
 .label {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--muted);
 }
 
@@ -147,8 +190,78 @@ code {
   font-size: 0.88rem;
 }
 
-@media (max-width: 480px) {
+.trophy-box {
+  margin-top: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.trophy-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.trophy-level {
+  display: block;
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #1c1c24;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--plat));
+  transition: width 0.3s ease;
+}
+
+.trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.trophy-pill {
+  background: #0b0b0f;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.trophy-pill span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.trophy-pill strong {
+  font-size: 1rem;
+}
+
+.trophy-pill.plat strong { color: var(--plat); }
+.trophy-pill.gold strong { color: var(--gold); }
+.trophy-pill.silver strong { color: var(--silver); }
+.trophy-pill.bronze strong { color: var(--bronze); }
+
+@media (max-width: 500px) {
   .info-grid {
     grid-template-columns: 1fr;
+  }
+  .trophy-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
