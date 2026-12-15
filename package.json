@@ -1,5 +1,5 @@
 {
-  "name": "psn-id-resolver",
+  "name": "psn-lookup",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -10,4 +10,3 @@
     "psn-api": "^2.18.1"
   }
 }
-
