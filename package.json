@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "psn-api": "^2.12.0"
+  }
+}
