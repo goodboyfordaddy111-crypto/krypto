@@ -9,13 +9,13 @@
 <body>
   <main class="container">
     <h1>PSN Account ID</h1>
-    <p class="subtitle">Enter a PlayStation Online ID to view public info & Account ID.</p>
+    <p class="subtitle">Find exact Online IDs, public profile info, PS Plus, and trophies.</p>
 
     <form id="lookup-form" class="search-box">
       <input
         id="username-input"
         type="text"
-        placeholder="Enter PSN Online ID..."
+        placeholder="Enter exact PSN Online ID (e.g. originalfile)..."
         autocomplete="off"
         required
       />
@@ -23,12 +23,16 @@
     </form>
 
     <p id="status" class="status" role="status"></p>
+    <div id="matches-bar" class="matches-bar hidden"></div>
 
     <section id="result" class="card hidden">
       <div class="profile-header">
         <img id="avatar" src="" alt="PSN Avatar" class="avatar" />
-        <div>
-          <h2 id="online-id"></h2>
+        <div class="header-main">
+          <div class="title-row">
+            <h2 id="online-id"></h2>
+            <span id="plus-badge" class="plus-badge">PS PLUS</span>
+          </div>
           <p id="status-text" class="muted"></p>
         </div>
       </div>
@@ -49,16 +53,41 @@
           <span id="region"></span>
         </div>
         <div class="info-item">
-          <span class="label">PS Plus</span>
-          <span id="plus-status"></span>
-        </div>
-        <div class="info-item full">
           <span class="label">Current / Last Activity</span>
           <span id="presence"></span>
         </div>
-        <div class="info-item full">
-          <span class="label">Trophies</span>
-          <span id="trophies"></span>
+      </div>
+
+      <div class="trophy-box">
+        <div class="trophy-top">
+          <div>
+            <span class="label">Trophy Level</span>
+            <strong id="trophy-level" class="trophy-level">Level --</strong>
+          </div>
+          <span id="trophy-total" class="muted">0 Total</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="trophy-progress" class="progress-fill"></div>
+        </div>
+
+        <div class="trophy-grid">
+          <div class="trophy-pill plat">
+            <span>Platinum</span>
+            <strong id="t-plat">0</strong>
+          </div>
+          <div class="trophy-pill gold">
+            <span>Gold</span>
+            <strong id="t-gold">0</strong>
+          </div>
+          <div class="trophy-pill silver">
+            <span>Silver</span>
+            <strong id="t-silver">0</strong>
+          </div>
+          <div class="trophy-pill bronze">
+            <span>Bronze</span>
+            <strong id="t-bronze">0</strong>
+          </div>
         </div>
       </div>
     </section>
