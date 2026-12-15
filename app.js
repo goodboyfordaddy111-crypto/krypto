@@ -17,7 +17,8 @@ function renderProfile(data) {
   document.getElementById("online-id").textContent = data.onlineId;
 
   const badge = document.getElementById("plus-badge");
-  badge.textContent = data.isPlus ? "PS PLUS ACTIVE" : "NO PS PLUS";
+  const plusLabel = document.getElementById("plus-label");
+  plusLabel.textContent = data.isPlus ? "PS PLUS ACTIVE" : "NO PS PLUS";
   badge.classList.toggle("inactive", !data.isPlus);
 
   document.getElementById("status-text").textContent =
@@ -70,7 +71,7 @@ async function fetchByUsername(username, activeOnlineId = "") {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "match-btn" + (c.onlineId === data.onlineId ? " active" : "");
-      btn.textContent = c.onlineId;
+      btn.textContent = `${c.onlineId} (${c.accountId})`;
       btn.onclick = () => fetchByUsername(c.onlineId, c.onlineId);
       matchesBar.appendChild(btn);
     });
