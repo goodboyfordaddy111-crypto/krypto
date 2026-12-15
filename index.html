@@ -1,17 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PSN Account ID & Public Profile Resolver</title>
+    <title>PSN Account ID &amp; Public Profile Resolver</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind Configuration -->
     <script>
         tailwind.config = {
@@ -52,179 +51,68 @@
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-30 bg-black/85 backdrop-blur-xl border-b border-obsidian-border">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <!-- Brand Identity -->
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-obsidian-card border border-obsidian-border flex items-center justify-center shadow-inner">
                     <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M6 12h4m-2-2v4m7-3h.01M18 13h.01"/>
                         <rect x="2" y="6" width="20" height="12" rx="4"/>
                     </svg>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-bold text-base sm:text-lg tracking-tight text-white">PSN<span class="text-zinc-400 font-normal">ID</span></span>
-                        <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-obsidian-card border border-obsidian-border text-zinc-400">Resolver</span>
-                    </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-base sm:text-lg tracking-tight text-white">PSN<span class="text-zinc-400 font-normal">ID</span></span>
+                    <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-obsidian-card border border-obsidian-border text-zinc-400">Resolver</span>
                 </div>
             </div>
 
-            <!-- Right Controls: Mode Status & API Endpoint Settings Toggle -->
-            <div class="flex items-center gap-2.5">
+            <!-- Right Controls: Mode Badge & Endpoint Bar Toggle -->
+            <div class="flex items-center gap-2">
                 <div id="connection-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-obsidian-surface border border-obsidian-border text-zinc-300">
                     <span id="connection-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span id="connection-text">Live Public Gateway</span>
+                    <span id="connection-text">/api/psn</span>
                 </div>
 
-                <button 
-                    type="button" 
-                    onclick="toggleSettingsDrawer()" 
-                    id="settings-toggle-btn"
-                    class="px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-obsidian-borderHover text-zinc-300 hover:text-white transition-colors cursor-pointer flex items-center gap-2 text-xs font-medium"
-                    title="Configure Custom PSN API Endpoint or Self-Host on Vercel"
-                    aria-label="Configure Custom PSN API Endpoint"
-                >
-                    <svg class="w-4 h-4 text-ps-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <span class="hidden sm:inline">API / Self-Host</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Collapsible Custom Backend & Self-Host Vercel Drawer -->
-        <div id="settings-drawer" class="hidden border-t border-obsidian-border bg-obsidian-surface max-h-[82vh] overflow-y-auto">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-6">
-                <!-- Part A: Custom API Endpoint URL -->
-                <div class="space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-xs font-semibold uppercase tracking-wider text-white flex items-center gap-2">
-                                <svg class="w-3.5 h-3.5 text-ps-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                </svg>
-                                Custom Vercel PSN Backend URL (Optional)
-                            </h3>
-                            <p class="text-xs text-zinc-400 mt-0.5">
-                                By default, lookups query live public PSN gateways. Paste your own Vercel endpoint below for full NPSSO-authenticated avatar, bio, presence, and trophy telemetry.
-                            </p>
-                        </div>
-                        <button type="button" onclick="resetCustomEndpoint()" class="text-xs text-zinc-400 hover:text-white underline self-start sm:self-center cursor-pointer">
-                            Use Public Gateway
-                        </button>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input 
-                            type="url" 
-                            id="custom-endpoint-input" 
-                            placeholder="https://your-project.vercel.app/api/psn" 
-                            class="flex-1 bg-black border border-obsidian-border focus:border-zinc-500 rounded-xl px-3.5 py-2.5 text-xs font-mono text-zinc-200 placeholder-zinc-600 outline-none"
-                        >
-                        <button 
-                            type="button" 
-                            onclick="saveCustomEndpoint()" 
-                            class="px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
-                        >
-                            Save Endpoint
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Part B: Ready-to-Deploy 1-File Vercel Serverless API (Mobile-Friendly) -->
-                <div class="border-t border-obsidian-border pt-5 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-ps-accent/15 text-ps-glow border border-ps-accent/30 mb-1">Zero Desktop Tools Needed</span>
-                            <h4 class="text-sm font-bold text-white">Deploy Your Own Private PSN API on Vercel (Mobile Guide)</h4>
-                            <p class="text-xs text-zinc-400 mt-0.5">
-                                Create a GitHub repo on your phone with these 2 files, import into Vercel, add your <code class="font-mono text-zinc-200">NPSSO</code> token in Vercel Environment Variables, and paste your Vercel URL above.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <!-- File 1: api/psn.js -->
-                        <div class="bg-black border border-obsidian-border rounded-xl overflow-hidden flex flex-col">
-                            <div class="px-3.5 py-2.5 bg-obsidian-card border-b border-obsidian-border flex items-center justify-between">
-                                <span class="font-mono text-xs font-semibold text-zinc-200">api/psn.js</span>
-                                <button type="button" onclick="copyCodeBlock('vercel-api-code', 'api/psn.js')" class="px-2.5 py-1 rounded-lg bg-obsidian-surface hover:bg-white text-zinc-300 hover:text-black border border-obsidian-border text-[11px] font-semibold transition-colors cursor-pointer">
-                                    Copy Code
-                                </button>
-                            </div>
-                            <pre id="vercel-api-code" class="p-3.5 text-[11px] font-mono text-zinc-300 overflow-x-auto leading-relaxed max-h-56">import {
-  exchangeNpssoForAccessCode,
-  exchangeAccessCodeForAuthTokens,
-  makeUniversalSearch,
-  getProfileFromUserName,
-  getUserTrophyProfileSummary
-} from "psn-api";
-
-export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
-  if (req.method === "OPTIONS") return res.status(200).end();
-
-  const username = String(req.query.username || "").trim();
-  if (!username) return res.status(400).json({ error: "Missing username" });
-
-  try {
-    const code = await exchangeNpssoForAccessCode(process.env.NPSSO);
-    const auth = await exchangeAccessCodeForAuthTokens(code);
-
-    const search = await makeUniversalSearch(auth, username, "SocialAllAccounts");
-    const hit = search?.domainResponses?.[0]?.results?.[0]?.socialMetadata;
-    if (!hit?.accountId) return res.status(404).json({ error: "PSN user not found" });
-
-    const [profileRes, trophySummary] = await Promise.all([
-      getProfileFromUserName(auth, hit.onlineId).catch(() => null),
-            <!-- Right Controls: Endpoint Status & Compact Endpoint Popover Toggle -->
-            <div class="flex items-center gap-2.5">
-                <div id="connection-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-obsidian-surface border border-obsidian-border text-zinc-300">
-                    <span id="connection-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span id="connection-text">Vercel /api/psn</span>
-                </div>
-
-                <button 
-                    type="button" 
-                    onclick="toggleEndpointBar()" 
+                <button
+                    type="button"
+                    onclick="toggleEndpointBar()"
                     id="endpoint-toggle-btn"
-                    class="px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-obsidian-borderHover text-zinc-300 hover:text-white transition-colors cursor-pointer flex items-center gap-2 text-xs font-medium"
-                    title="Configure API Endpoint"
-                    aria-label="Configure API Endpoint"
+                    class="px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-obsidian-borderHover text-zinc-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-medium"
+                    title="Configure Backend URL"
+                    aria-label="Configure Backend URL"
                 >
                     <svg class="w-4 h-4 text-ps-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
                     </svg>
-                    <span>Endpoint</span>
+                    <span class="hidden sm:inline">Endpoint</span>
                 </button>
             </div>
         </div>
 
-        <!-- Compact Minimal Endpoint Configuration Bar -->
+        <!-- Collapsible Backend URL Bar -->
         <div id="endpoint-bar" class="hidden border-t border-obsidian-border bg-obsidian-surface">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                <span class="text-xs font-mono text-zinc-400 shrink-0">API Route:</span>
-                <input 
-                    type="text" 
-                    id="custom-endpoint-input" 
-                    placeholder="/api/psn (default) or https://your-app.vercel.app/api/psn" 
+                <label for="custom-endpoint-input" class="text-xs font-mono text-zinc-400 shrink-0">Backend URL:</label>
+                <input
+                    type="text"
+                    id="custom-endpoint-input"
+                    placeholder="/api/psn or https://your-service.onrender.com/api/psn"
                     class="flex-1 bg-black border border-obsidian-border focus:border-zinc-500 rounded-xl px-3.5 py-2 text-xs font-mono text-zinc-200 placeholder-zinc-600 outline-none"
                 >
                 <div class="flex items-center gap-2 shrink-0">
-                    <button 
-                        type="button" 
-                        onclick="saveCustomEndpoint()" 
+                    <button
+                        type="button"
+                        onclick="saveCustomEndpoint()"
                         class="px-3.5 py-2 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-xs transition-colors cursor-pointer"
                     >
-                        Apply
+                        Save
                     </button>
-                    <button 
-                        type="button" 
-                        onclick="resetCustomEndpoint()" 
+                    <button
+                        type="button"
+                        onclick="resetCustomEndpoint()"
                         class="px-3 py-2 rounded-xl bg-obsidian-card hover:bg-obsidian-elevated border border-obsidian-border text-zinc-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
                     >
-                        Default (/api/psn)
+                        Reset
                     </button>
                 </div>
             </div>
@@ -234,17 +122,17 @@ export default async function handler(req, res) {
     <!-- Main Content -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
-        <!-- Hero Search Header -->
+        <!-- Hero Header -->
         <section class="max-w-2xl mx-auto text-center space-y-2.5">
             <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
                 PSN Username to Account ID
             </h1>
             <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-                Look up any real PlayStation Network Online ID to resolve its permanent 64-bit Account ID, avatar, and public profile telemetry.
+                Resolve any PlayStation Network Online ID to its permanent 64-bit Account ID, avatar, presence, and public trophy profile.
             </p>
         </section>
 
-        <!-- Primary Search Card -->
+        <!-- Search Card -->
         <section class="bg-obsidian-surface border border-obsidian-border rounded-2xl p-4 sm:p-6 shadow-2xl">
             <form id="lookup-form" onsubmit="handleLookup(event)" class="space-y-4">
                 <div>
@@ -252,7 +140,7 @@ export default async function handler(req, res) {
                         <label for="username-input" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
                             PSN Online Username
                         </label>
-                        <span id="validation-hint" class="text-xs font-mono text-zinc-500">3–16 chars • A-Z, 0-9, - _</span>
+                        <span class="text-xs font-mono text-zinc-500">3–16 chars • A-Z, 0-9, - _</span>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3">
@@ -262,21 +150,22 @@ export default async function handler(req, res) {
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                                 </svg>
                             </div>
-                            <input 
-                                type="text" 
-                                id="username-input" 
-                                placeholder="Enter real PSN Online ID..." 
-                                autocomplete="off" 
+                            <input
+                                type="text"
+                                id="username-input"
+                                placeholder="Enter PSN Online ID..."
+                                autocomplete="off"
                                 spellcheck="false"
                                 maxlength="16"
                                 class="w-full bg-black border border-obsidian-border focus:border-white focus:ring-1 focus:ring-white/20 rounded-xl pl-11 pr-10 py-3.5 text-sm sm:text-base text-white placeholder-zinc-600 outline-none transition-all font-medium"
                             >
-                            <button 
-                                type="button" 
-                                id="clear-input-btn" 
-                                onclick="clearUsernameInput()" 
+                            <button
+                                type="button"
+                                id="clear-input-btn"
+                                onclick="clearUsernameInput()"
                                 class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-500 hover:text-zinc-200 cursor-pointer"
                                 title="Clear input"
+                                aria-label="Clear input"
                             >
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -284,12 +173,12 @@ export default async function handler(req, res) {
                             </button>
                         </div>
 
-                        <button 
-                            type="submit" 
+                        <button
+                            type="submit"
                             id="submit-btn"
                             class="bg-white hover:bg-zinc-200 active:scale-[0.99] text-black font-semibold text-sm px-7 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                         >
-                            <span id="submit-btn-text">Resolve Live ID</span>
+                            <span id="submit-btn-text">Resolve ID</span>
                             <svg id="submit-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                             </svg>
@@ -298,7 +187,7 @@ export default async function handler(req, res) {
                 </div>
             </form>
 
-            <!-- Actionable Error Banner -->
+            <!-- Error Banner -->
             <div id="error-banner" class="hidden mt-4 p-4 rounded-xl bg-red-950/35 border border-red-900/60 text-red-200 text-xs sm:text-sm">
                 <div class="flex items-start gap-2.5">
                     <svg class="w-4 h-4 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -326,38 +215,36 @@ export default async function handler(req, res) {
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="h-48 bg-obsidian-surface border border-obsidian-border rounded-2xl"></div>
-                <div class="h-48 bg-obsidian-surface border border-obsidian-border rounded-2xl"></div>
+                <div class="h-44 bg-obsidian-surface border border-obsidian-border rounded-2xl"></div>
+                <div class="h-44 bg-obsidian-surface border border-obsidian-border rounded-2xl"></div>
             </div>
         </section>
 
         <!-- Resolved Profile & Account ID Dashboard -->
         <section id="profile-dashboard" class="hidden space-y-6">
 
-            <!-- Data Source Transparency Banner -->
+            <!-- Confirmation Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-obsidian-surface border border-obsidian-border text-xs">
-                <div class="flex items-center gap-2 text-zinc-400">
-                    <span id="source-indicator-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span id="source-indicator-label" class="font-medium text-zinc-200">Verified Live PSN Response</span>
-                    <span class="hidden sm:inline text-zinc-600">|</span>
-                    <span id="source-indicator-desc" class="hidden sm:inline text-zinc-500">Resolved directly from live PSN gateway.</span>
+                <span id="lookup-status-text" class="font-medium text-zinc-300">Public PSN Account Details</span>
+                <div class="flex items-center gap-3">
+                    <span id="lookup-source-tag" class="font-mono text-[11px] px-2 py-0.5 rounded bg-obsidian-card text-zinc-400 border border-obsidian-border">/api/psn</span>
+                    <span id="lookup-timestamp" class="font-mono text-[11px] text-zinc-500">Resolved just now</span>
                 </div>
-                <span id="lookup-timestamp" class="font-mono text-[11px] text-zinc-500">Resolved just now</span>
             </div>
 
             <!-- 1. Public Profile Identity Card -->
-            <div class="bg-obsidian-surface border border-obsidian-border rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+            <div class="bg-obsidian-surface border border-obsidian-border rounded-2xl p-5 sm:p-7">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    
+
                     <!-- Left: PSN Avatar + Identity Details -->
                     <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
                         <!-- Avatar Frame -->
                         <div class="relative shrink-0">
                             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-obsidian-card border border-obsidian-border overflow-hidden flex items-center justify-center shadow-lg">
-                                <img 
-                                    id="psn-avatar-img" 
-                                    src="" 
-                                    alt="PSN Avatar" 
+                                <img
+                                    id="psn-avatar-img"
+                                    src=""
+                                    alt="PSN Avatar"
                                     class="w-full h-full object-cover hidden"
                                     onload="handleAvatarLoad()"
                                     onerror="handleAvatarError()"
@@ -372,11 +259,11 @@ export default async function handler(req, res) {
                                 </div>
                             </div>
 
-                            <!-- Live Presence Dot on Avatar Corner -->
+                            <!-- Live Presence Dot -->
                             <span id="avatar-presence-dot" class="hidden absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-obsidian-surface" title="Online Status"></span>
                         </div>
 
-                        <!-- Username, Badges & About Me Bio -->
+                        <!-- Username, Badges & Bio -->
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center gap-2.5">
                                 <h2 id="prof-online-id" class="text-xl sm:text-2xl font-bold tracking-tight text-white">
@@ -397,26 +284,14 @@ export default async function handler(req, res) {
                                         <circle cx="12" cy="12" r="10"/>
                                         <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
                                     </svg>
-                                    <span id="prof-region-text">Not exposed</span>
+                                    <span id="prof-region-text">Region hidden</span>
                                 </span>
                             </div>
 
                             <!-- About Me / Bio -->
                             <p id="prof-about-me" class="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed">
-                                Not exposed by public gateway
+                                No public bio set
                             </p>
-
-                            <!-- Account Privacy & Gateway Tag -->
-                            <div class="flex flex-wrap items-center gap-3 pt-1 text-xs text-zinc-500">
-                                <span class="inline-flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                                    </svg>
-                                    <span id="prof-privacy-text">Verified PSN Account</span>
-                                </span>
-                                <span>•</span>
-                                <span id="prof-gateway-tag" class="font-mono text-zinc-400">gateway: live</span>
-                            </div>
                         </div>
                     </div>
 
@@ -426,21 +301,21 @@ export default async function handler(req, res) {
                             <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Presence &amp; Activity</span>
                             <span id="presence-status-pill" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
                                 <span id="presence-status-dot" class="w-2 h-2 rounded-full bg-zinc-600"></span>
-                                <span id="presence-status-text">Restricted</span>
+                                <span id="presence-status-text">Unavailable</span>
                             </span>
                         </div>
                         <div class="pt-1 border-t border-obsidian-border/80">
                             <div class="flex items-center justify-between gap-2">
-                                <span id="presence-activity-label" class="text-[11px] text-zinc-500">Telemetry Status</span>
+                                <span id="presence-activity-label" class="text-[11px] text-zinc-500">Activity</span>
                                 <span id="presence-platform-badge" class="hidden px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-zinc-900 text-zinc-200 border border-obsidian-border">
                                     PS5
                                 </span>
                             </div>
                             <p id="presence-game-title" class="text-sm font-semibold text-zinc-300 mt-1 truncate">
-                                Not exposed by public gateway
+                                No active title reported
                             </p>
                             <p id="presence-substatus" class="text-xs text-zinc-500 mt-0.5 truncate">
-                                Connect NPSSO Vercel API for live presence
+                                Public presence status
                             </p>
                         </div>
                     </div>
@@ -456,14 +331,14 @@ export default async function handler(req, res) {
                             <svg class="w-4 h-4 text-ps-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                             </svg>
-                            Verified PSN Account ID Formats
+                            Account ID Formats
                         </h3>
                         <p class="text-xs text-zinc-400 mt-0.5">Exact 64-bit unsigned integer conversions including Little-Endian Base64 for PSPlay &amp; Chiaki.</p>
                     </div>
 
-                    <button 
-                        type="button" 
-                        onclick="copyAllAccountIds()" 
+                    <button
+                        type="button"
+                        onclick="copyAllAccountIds()"
                         class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-obsidian-card hover:bg-obsidian-elevated border border-obsidian-border hover:border-obsidian-borderHover text-xs font-semibold text-zinc-200 transition-colors flex items-center gap-2 cursor-pointer"
                     >
                         <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -473,7 +348,7 @@ export default async function handler(req, res) {
                     </button>
                 </div>
 
-                <!-- Primary Formats: Decimal & 16-Char Hex -->
+                <!-- Primary Formats: 64-Bit Decimal & Big-Endian Hex -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- 64-bit Decimal Account ID -->
                     <div class="bg-black border border-obsidian-border hover:border-obsidian-borderHover rounded-xl p-4 flex flex-col justify-between transition-colors">
@@ -485,7 +360,7 @@ export default async function handler(req, res) {
                             <code id="id-decimal" class="font-mono text-base sm:text-lg font-bold text-white break-all select-all">
                                 —
                             </code>
-                            <button type="button" onclick="copyElementText('id-decimal', 'Decimal Account ID')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-300 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Decimal Account ID">
+                            <button type="button" onclick="copyElementText('id-decimal', 'Decimal Account ID')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-300 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Decimal Account ID" aria-label="Copy Decimal Account ID">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
                                 </svg>
@@ -503,7 +378,7 @@ export default async function handler(req, res) {
                             <code id="id-hex" class="font-mono text-base sm:text-lg font-bold text-ps-glow break-all select-all">
                                 —
                             </code>
-                            <button type="button" onclick="copyElementText('id-hex', 'Hexadecimal Account ID')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-300 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Hexadecimal Account ID">
+                            <button type="button" onclick="copyElementText('id-hex', 'Hexadecimal Account ID')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-300 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Hexadecimal Account ID" aria-label="Copy Hexadecimal Account ID">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
                                 </svg>
@@ -522,7 +397,7 @@ export default async function handler(req, res) {
                                 —
                             </code>
                         </div>
-                        <button type="button" onclick="copyElementText('id-hex-0x', '0x-Prefixed Hex')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-400 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy 0x-Prefixed Hex">
+                        <button type="button" onclick="copyElementText('id-hex-0x', '0x-Prefixed Hex')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-400 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy 0x-Prefixed Hex" aria-label="Copy 0x-Prefixed Hex">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
                             </svg>
@@ -537,7 +412,7 @@ export default async function handler(req, res) {
                                 —
                             </code>
                         </div>
-                        <button type="button" onclick="copyElementText('id-little-endian', 'Little-Endian Hex')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-400 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Little-Endian Hex">
+                        <button type="button" onclick="copyElementText('id-little-endian', 'Little-Endian Hex')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-400 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Little-Endian Hex" aria-label="Copy Little-Endian Hex">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
                             </svg>
@@ -552,7 +427,7 @@ export default async function handler(req, res) {
                                 —
                             </code>
                         </div>
-                        <button type="button" onclick="copyElementText('id-base64', 'PSPlay/Chiaki Base64 ID')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-400 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Base64 Little-Endian ID">
+                        <button type="button" onclick="copyElementText('id-base64', 'PSPlay/Chiaki Base64 ID')" class="p-2 rounded-lg bg-obsidian-card hover:bg-white text-zinc-400 hover:text-black border border-obsidian-border transition-colors shrink-0 cursor-pointer" title="Copy Base64 Little-Endian ID" aria-label="Copy Base64 Little-Endian ID">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
                             </svg>
@@ -651,7 +526,7 @@ export default async function handler(req, res) {
                     <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                     </svg>
-                    Verified Lookup History
+                    Recent Lookup History
                 </h3>
                 <button type="button" onclick="clearLookupHistory()" class="text-xs text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer">
                     Clear All
@@ -664,7 +539,7 @@ export default async function handler(req, res) {
 
     </main>
 
-    <!-- Minimal Footer -->
+    <!-- Footer -->
     <footer class="border-t border-obsidian-border bg-black py-6 mt-auto">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
             <p>PSN Account ID &amp; Public Profile Resolver</p>
@@ -674,13 +549,11 @@ export default async function handler(req, res) {
 
     <!-- Application Logic -->
     <script>
-        // Storage Keys & Default Vercel Serverless Route
-        const DEFAULT_VERCEL_ROUTE = '/api/psn';
-        const STORAGE_HISTORY_KEY = 'psn_live_history_v4';
-        const STORAGE_ENDPOINT_KEY = 'psn_custom_api_endpoint_v4';
+        const DEFAULT_API_ROUTE = '/api/psn';
+        const STORAGE_ENDPOINT_KEY = 'psn_resolver_endpoint_v1';
+        const STORAGE_HISTORY_KEY = 'psn_resolver_history_v1';
 
         let lookupHistory = [];
-        let customApiEndpoint = '';
 
         // DOM References
         const usernameInput = document.getElementById('username-input');
@@ -692,10 +565,10 @@ export default async function handler(req, res) {
         const profileDashboard = document.getElementById('profile-dashboard');
 
         /**
-         * Initialize Application
+         * Initialize Application on Load
          */
         window.addEventListener('DOMContentLoaded', () => {
-            loadSavedSettings();
+            loadEndpointConfig();
             loadHistory();
 
             usernameInput.addEventListener('input', () => {
@@ -705,8 +578,27 @@ export default async function handler(req, res) {
         });
 
         /**
-         * Endpoint Popover Bar Controls
+         * Backend Endpoint Configuration Helpers
          */
+        function getActiveEndpoint() {
+            try {
+                const saved = localStorage.getItem(STORAGE_ENDPOINT_KEY);
+                return saved && saved.trim() ? saved.trim() : DEFAULT_API_ROUTE;
+            } catch (e) {
+                return DEFAULT_API_ROUTE;
+            }
+        }
+
+        function loadEndpointConfig() {
+            const ep = getActiveEndpoint();
+            document.getElementById('custom-endpoint-input').value = ep === DEFAULT_API_ROUTE ? '' : ep;
+            updateConnectionBadge(ep === DEFAULT_API_ROUTE ? '/api/psn' : 'Custom API');
+        }
+
+        function updateConnectionBadge(label) {
+            document.getElementById('connection-text').textContent = label;
+        }
+
         function toggleEndpointBar() {
             const bar = document.getElementById('endpoint-bar');
             bar.classList.toggle('hidden');
@@ -715,82 +607,125 @@ export default async function handler(req, res) {
             }
         }
 
-        function loadSavedSettings() {
-            try {
-                const saved = localStorage.getItem(STORAGE_ENDPOINT_KEY);
-                if (saved) {
-                    customApiEndpoint = saved;
-                    document.getElementById('custom-endpoint-input').value = saved;
-                    updateConnectionBadge('Custom Endpoint', 'bg-sky-400');
-                } else {
-                    updateConnectionBadge('Vercel /api/psn', 'bg-emerald-400');
-                }
-            } catch (e) {}
-        }
-
         function saveCustomEndpoint() {
-            const val = document.getElementById('custom-endpoint-input').value.trim();
-            if (val && !val.startsWith('/') && !/^https?:\/\/.+/i.test(val)) {
-                showToast('Enter a relative path (/api/psn) or full https:// URL.', true);
+            const raw = document.getElementById('custom-endpoint-input').value.trim();
+            if (!raw) {
+                resetCustomEndpoint();
                 return;
             }
-            customApiEndpoint = val;
+
             try {
-                if (val && val !== DEFAULT_VERCEL_ROUTE) {
-                    localStorage.setItem(STORAGE_ENDPOINT_KEY, val);
-                    updateConnectionBadge('Custom Endpoint', 'bg-sky-400');
-                    showToast('Custom endpoint saved.');
-                } else {
-                    customApiEndpoint = '';
-                    localStorage.removeItem(STORAGE_ENDPOINT_KEY);
-                    updateConnectionBadge('Vercel /api/psn', 'bg-emerald-400');
-                    showToast('Using default Vercel /api/psn route.');
-                }
-            } catch (e) {}
-            document.getElementById('endpoint-bar').classList.add('hidden');
+                localStorage.setItem(STORAGE_ENDPOINT_KEY, raw);
+                updateConnectionBadge('Custom API');
+                document.getElementById('endpoint-bar').classList.add('hidden');
+                showToast('Custom backend endpoint saved');
+            } catch (e) {
+                showToast('Unable to save endpoint', true);
+            }
         }
 
         function resetCustomEndpoint() {
-            document.getElementById('custom-endpoint-input').value = '';
-            customApiEndpoint = '';
             try {
                 localStorage.removeItem(STORAGE_ENDPOINT_KEY);
             } catch (e) {}
-            updateConnectionBadge('Vercel /api/psn', 'bg-emerald-400');
-            showToast('Reset to default /api/psn route.');
+            document.getElementById('custom-endpoint-input').value = '';
+            updateConnectionBadge('/api/psn');
             document.getElementById('endpoint-bar').classList.add('hidden');
-        }
-
-        function updateConnectionBadge(label, dotColorClass) {
-            document.getElementById('connection-text').textContent = label;
-            document.getElementById('connection-dot').className = `w-1.5 h-1.5 rounded-full ${dotColorClass}`;
+            showToast('Reset to /api/psn');
         }
 
         /**
-         * Build Target Endpoint URL for Vercel /api/psn or Custom Override
+         * Fetch JSON with Timeout Guard
          */
-        function buildApiRequestUrl(baseEndpoint, username) {
-            const encoded = encodeURIComponent(username);
-            if (baseEndpoint.includes('{username}')) {
-                return baseEndpoint.replace('{username}', encoded);
+        async function fetchJsonWithTimeout(url, timeoutMs = 9000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const response = await fetch(url, {
+                    signal: controller.signal,
+                    headers: { 'Accept': 'application/json' }
+                });
+                const payload = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    const err = new Error(payload?.error || `HTTP ${response.status}`);
+                    err.status = response.status;
+                    throw err;
+                }
+                return payload;
+            } finally {
+                clearTimeout(timer);
             }
-            const separator = baseEndpoint.includes('?') ? '&' : '?';
-            return `${baseEndpoint}${separator}username=${encoded}`;
         }
 
         /**
-         * Main Live PSN Resolution Pipeline
-         * 1. Queries configured custom endpoint OR relative Vercel `/api/psn`
-         * 2. If relative `/api/psn` is not deployed in standalone preview, falls back automatically to live public PSN gateways
+         * Build /api/psn?username=... Query URL
+         */
+        function buildApiUrl(baseEndpoint, username) {
+            const cleanBase = baseEndpoint.replace(/\/+$/, '');
+            const separator = cleanBase.includes('?') ? '&' : '?';
+            return `${cleanBase}${separator}username=${encodeURIComponent(username)}`;
+        }
+
+        /**
+         * Fallback to Public PSN Gateways if /api/psn Is Not Reachable
+         */
+        async function queryPublicPsnGateway(username) {
+            const encodedUser = encodeURIComponent(username);
+            const flipUrl = `https://psn.flipscreen.games/account-id-lookup.php?username=${encodedUser}`;
+
+            const gateways = [
+                { label: 'Public PSN Gateway', url: flipUrl },
+                { label: 'Public Gateway (Relay)', url: `https://api.allorigins.win/raw?url=${encodeURIComponent(flipUrl)}` },
+                { label: 'Public Gateway (Proxy)', url: `https://corsproxy.io/?${encodeURIComponent(flipUrl)}` }
+            ];
+
+            let lastError = null;
+
+            for (const gw of gateways) {
+                try {
+                    const raw = await fetchJsonWithTimeout(gw.url, 7000);
+                    const extractedId =
+                        raw?.accountId ||
+                        raw?.account_id ||
+                        raw?.id ||
+                        raw?.data?.accountId ||
+                        raw?.data?.account_id ||
+                        null;
+
+                    if (extractedId && /^\d+$/.test(String(extractedId).trim())) {
+                        return {
+                            sourceLabel: gw.label,
+                            payload: {
+                                accountId: String(extractedId).trim(),
+                                onlineId: raw?.onlineId || raw?.online_id || raw?.username || username,
+                                avatarUrl: raw?.avatarUrl || raw?.avatar_url || raw?.avatar || '',
+                                isPlus: raw?.isPlus ?? raw?.plus ?? null,
+                                aboutMe: raw?.aboutMe || raw?.about_me || raw?.bio || '',
+                                region: raw?.region || raw?.country || '',
+                                primaryOnlineStatus: raw?.onlineStatus || raw?.status || '',
+                                presences: raw?.presences || [],
+                                trophySummary: raw?.trophySummary || null
+                            }
+                        };
+                    }
+                } catch (err) {
+                    lastError = err;
+                }
+            }
+
+            throw lastError || new Error('Unable to reach /api/psn or public PSN gateways.');
+        }
+
+        /**
+         * Main PSN Lookup Handler
          */
         async function resolvePsnUsername(rawUsername) {
             hideError();
 
-            // Strict PSN Online ID validation
             const psnRegex = /^[a-zA-Z][a-zA-Z0-9_-]{2,15}$/;
             if (!psnRegex.test(rawUsername)) {
                 showError(
-                    'Invalid PSN Online ID Format',
+                    'Invalid PSN Online ID',
                     'PSN usernames must be 3–16 characters, start with a letter, and contain only letters, numbers, hyphens (-), or underscores (_).'
                 );
                 return;
@@ -798,214 +733,92 @@ export default async function handler(req, res) {
 
             setLoadingState(true);
 
+            const activeEndpoint = getActiveEndpoint();
+            const primaryUrl = buildApiUrl(activeEndpoint, rawUsername);
+
             try {
-                let resolvedProfile = null;
-                let sourceLabel = '';
-                let sourceDesc = '';
+                let rawPayload = null;
+                let sourceLabel = activeEndpoint === DEFAULT_API_ROUTE ? '/api/psn' : 'Custom API';
 
-                const activeEndpoint = customApiEndpoint || DEFAULT_VERCEL_ROUTE;
-                const isRelativeDefault = !customApiEndpoint;
-                let primaryEndpointSucceeded = false;
-
-                // STEP 1: Attempt Vercel `/api/psn` (or Custom Endpoint Override)
                 try {
-                    const targetUrl = buildApiRequestUrl(activeEndpoint, rawUsername);
-                    const apiJson = await fetchJsonWithTimeout(targetUrl, 9000);
-
-                    if (apiJson?.error) {
-                        throw new Error(apiJson.error);
+                    const apiData = await fetchJsonWithTimeout(primaryUrl, 9000);
+                    if (apiData?.error) {
+                        throw new Error(apiData.error);
                     }
-                    if (!apiJson?.accountId || !/^\d+$/.test(String(apiJson.accountId))) {
-                        throw new Error('Endpoint did not return a valid 64-bit accountId.');
+                    if (!apiData?.accountId || !/^\d+$/.test(String(apiData.accountId).trim())) {
+                        throw new Error('Backend response missing valid accountId.');
                     }
-
-                    resolvedProfile = normalizeResolvedPayload(
-                        apiJson,
-                        rawUsername,
-                        isRelativeDefault ? 'vercel /api/psn' : 'custom-api'
-                    );
-                    sourceLabel = isRelativeDefault ? 'Verified via Vercel /api/psn' : 'Verified via Custom API';
-                    sourceDesc = 'Authenticated PlayStation Network telemetry resolved via serverless backend.';
-                    primaryEndpointSucceeded = true;
-                } catch (primaryErr) {
-                    // If user explicitly set a custom URL, surface the exact error immediately
-                    if (!isRelativeDefault) {
-                        throw primaryErr;
+                    rawPayload = apiData;
+                } catch (backendErr) {
+                    // Only fall back to public PSN gateways when the backend endpoint is unreachable/5xx/404-route
+                    if (backendErr.status && backendErr.status < 500) {
+                        throw backendErr;
                     }
-                    // Otherwise (when `/api/psn` is not present in standalone preview), fall through to public gateways
+                    const fallbackResult = await queryPublicPsnGateway(rawUsername);
+                    rawPayload = fallbackResult.payload;
+                    sourceLabel = fallbackResult.sourceLabel;
                 }
 
-                // STEP 2: Automatic Fallback to Live Public PSN Gateways (when `/api/psn` is not hosted yet)
-                if (!primaryEndpointSucceeded) {
-                    const encodedUser = encodeURIComponent(rawUsername);
-                    const flipscreenUrl = `https://psn.flipscreen.games/api/psn/${encodedUser}`;
-
-                    const gatewayAttempts = [
-                        {
-                            name: 'FlipScreen PSN Gateway',
-                            url: flipscreenUrl
-                        },
-                        {
-                            name: 'AllOrigins PSN Relay',
-                            url: `https://api.allorigins.win/raw?url=${encodeURIComponent(flipscreenUrl)}`
-                        },
-                        {
-                            name: 'CorsProxy PSN Relay',
-                            url: `https://corsproxy.io/?${encodeURIComponent(flipscreenUrl)}`
-                        }
-                    ];
-
-                    let gatewayData = null;
-                    let usedGatewayName = '';
-                    let lastErr = null;
-
-                    for (const attempt of gatewayAttempts) {
-                        try {
-                            const data = await fetchJsonWithTimeout(attempt.url, 6500);
-                            if (data && data.accountId && /^\d+$/.test(String(data.accountId))) {
-                                gatewayData = data;
-                                usedGatewayName = attempt.name;
-                                break;
-                            }
-                        } catch (err) {
-                            lastErr = err;
-                        }
-                    }
-
-                    if (!gatewayData || !gatewayData.accountId) {
-                        throw lastErr || new Error('Account not found or public gateway blocked by PSN privacy/CORS.');
-                    }
-
-                    resolvedProfile = normalizeResolvedPayload(gatewayData, rawUsername, usedGatewayName);
-                    sourceLabel = `Verified via ${usedGatewayName}`;
-                    sourceDesc = 'Live 64-bit Account ID resolved from public PSN directory.';
-
-                    // Enrich Avatar, About Me & Trophy Counts from Public PSNProfiles if missing
-                    if (!resolvedProfile.avatarUrl || resolvedProfile.trophies.total === null) {
-                        const enriched = await enrichFromPublicPsnProfiles(resolvedProfile.onlineId);
-                        if (enriched) {
-                            if (!resolvedProfile.avatarUrl && enriched.avatarUrl) {
-                                resolvedProfile.avatarUrl = enriched.avatarUrl;
-                            }
-                            if (!resolvedProfile.aboutMe && enriched.aboutMe) {
-                                resolvedProfile.aboutMe = enriched.aboutMe;
-                            }
-                            if (enriched.isPlus !== null) {
-                                resolvedProfile.isPlus = enriched.isPlus;
-                            }
-                            if (resolvedProfile.trophies.total === null && enriched.trophies) {
-                                resolvedProfile.trophyLevel = enriched.trophyLevel;
-                                resolvedProfile.trophies = enriched.trophies;
-                                sourceDesc = 'Account ID resolved via live PSN gateway + public trophy/avatar index.';
-                            }
-                        }
-                    }
-                }
-
+                const normalized = normalizeResolvedPayload(rawPayload, rawUsername, sourceLabel);
                 setLoadingState(false);
-                renderResolvedProfile(resolvedProfile, sourceLabel, sourceDesc);
-
+                renderResolvedProfile(normalized);
             } catch (err) {
                 setLoadingState(false);
                 showError(
-                    'Unable to Resolve Live PSN Profile',
-                    `Could not retrieve "${rawUsername}" (${err.message || 'Network/CORS blocked'}). Verify the PSN Online ID exists and is not hidden by PSN privacy settings.`
+                    'Unable to Resolve PSN Profile',
+                    err.message || `Could not look up PSN account "${rawUsername}".`
                 );
             }
         }
 
         /**
-         * Enrich Avatar & Public Trophy Stats via PSNProfiles HTML (when public gateway only returns accountId + onlineId)
+         * Form Submit Handler
          */
-        async function enrichFromPublicPsnProfiles(onlineId) {
-            const target = `https://psnprofiles.com/${encodeURIComponent(onlineId)}`;
-            const proxyUrls = [
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-                `https://corsproxy.io/?${encodeURIComponent(target)}`
-            ];
-
-            for (const proxyUrl of proxyUrls) {
-                try {
-                    const html = await fetchTextWithTimeout(proxyUrl, 5500);
-                    if (!html || !html.includes('psnprofiles')) continue;
-
-                    const doc = new DOMParser().parseFromString(html, 'text/html');
-
-                    // Extract PSN Avatar Image
-                    const avatarEl = doc.querySelector('.avatar img, #user-bar .avatar img, img[src*="playstation.net"]');
-                    const avatarUrl = avatarEl ? avatarEl.getAttribute('src') : '';
-
-                    // Extract Trophy Counts
-                    const parseCount = (selector) => {
-                        const el = doc.querySelector(selector);
-                        if (!el) return null;
-                        const num = parseInt(el.textContent.replace(/[^0-9]/g, ''), 10);
-                        return Number.isNaN(num) ? null : num;
-                    };
-
-                    const platinum = parseCount('li.platinum');
-                    const gold = parseCount('li.gold');
-                    const silver = parseCount('li.silver');
-                    const bronze = parseCount('li.bronze');
-                    const level = parseCount('li.icon-sprite.level, .trophy-count .level');
-
-                    const aboutEl = doc.querySelector('.about, #user-bar .comment');
-                    const aboutMe = aboutEl ? aboutEl.textContent.trim() : '';
-                    const isPlus = Boolean(doc.querySelector('.plus, img[src*="plus"]'));
-
-                    const hasTrophies = platinum !== null && gold !== null && silver !== null && bronze !== null;
-
-                    if (avatarUrl || hasTrophies) {
-                        return {
-                            avatarUrl: avatarUrl || '',
-                            aboutMe,
-                            isPlus,
-                            trophyLevel: level,
-                            trophies: hasTrophies
-                                ? {
-                                    platinum,
-                                    gold,
-                                    silver,
-                                    bronze,
-                                    total: platinum + gold + silver + bronze
-                                }
-                                : null
-                        };
-                    }
-                } catch (e) {
-                    // Continue to next relay
-                }
+        function handleLookup(event) {
+            event.preventDefault();
+            const val = usernameInput.value.trim();
+            if (!val) {
+                showError('Username Required', 'Please enter a PSN Online ID.');
+                return;
             }
-            return null;
+            resolvePsnUsername(val);
         }
 
         /**
-         * Normalize Any Live Gateway / Custom Vercel Payload into Unified Schema
+         * Clear Username Input
          */
-        function normalizeResolvedPayload(raw, fallbackUsername, gatewayName) {
+        function clearUsernameInput() {
+            usernameInput.value = '';
+            clearInputBtn.classList.add('hidden');
+            hideError();
+            usernameInput.focus();
+        }
+
+        /**
+         * Normalize PSN Profile Payload
+         */
+        function normalizeResolvedPayload(raw, fallbackUsername, sourceLabel) {
             const decBigInt = BigInt(String(raw.accountId).trim());
             const hexBigEndian = decBigInt.toString(16).toUpperCase().padStart(16, '0');
 
-            // Extract Avatar URL from various PSN schemas
             let avatarUrl = '';
             if (typeof raw.avatarUrl === 'string' && raw.avatarUrl) {
                 avatarUrl = raw.avatarUrl;
             } else if (Array.isArray(raw.avatarUrls) && raw.avatarUrls.length > 0) {
-                const xl = raw.avatarUrls.find(a => a.size === 'xl' || a.size === 'l') || raw.avatarUrls[0];
-                avatarUrl = xl?.avatarUrl || '';
+                const preferred = raw.avatarUrls.find(a => a.size === 'xl' || a.size === 'l') || raw.avatarUrls[0];
+                avatarUrl = preferred?.avatarUrl || '';
             }
 
-            // Extract Presence & Currently Playing Game
             const activePresence = Array.isArray(raw.presences) && raw.presences.length > 0 ? raw.presences[0] : null;
             const onlineStatusRaw = String(raw.primaryOnlineStatus || activePresence?.onlineStatus || '').toLowerCase();
             const hasPresence = onlineStatusRaw === 'online' || onlineStatusRaw === 'offline';
 
-            // Extract Trophy Summary if provided
             const ts = raw.trophySummary || null;
             const earned = ts?.earnedTrophies || raw.trophies || null;
             const hasTrophies = earned && typeof earned.platinum === 'number';
 
             return {
+                sourceLabel,
                 onlineId: raw.onlineId || fallbackUsername,
                 accountIdDecimal: decBigInt.toString(10),
                 accountIdHexBigEndian: hexBigEndian,
@@ -1014,7 +827,6 @@ export default async function handler(req, res) {
                 isPlus: typeof raw.isPlus === 'boolean' ? raw.isPlus : (typeof raw.plus === 'number' ? raw.plus === 1 : null),
                 region: raw.region || (Array.isArray(raw.languagesUsed) && raw.languagesUsed[0]) || null,
                 aboutMe: typeof raw.aboutMe === 'string' && raw.aboutMe.trim() ? raw.aboutMe.trim() : null,
-                gatewayName,
                 presence: {
                     known: hasPresence,
                     isOnline: onlineStatusRaw === 'online',
@@ -1042,7 +854,6 @@ export default async function handler(req, res) {
         function computeLittleEndianHex(accountIdBigInt) {
             const buffer = new ArrayBuffer(8);
             const view = new DataView(buffer);
-            // true = Little-Endian byte order
             view.setBigUint64(0, accountIdBigInt, true);
             const bytes = new Uint8Array(buffer);
             return Array.from(bytes)
@@ -1051,12 +862,11 @@ export default async function handler(req, res) {
         }
 
         /**
-         * Exact 8-Byte Little-Endian Base64 (Matches Python `base64.b64encode(struct.pack('<Q', account_id))` for PSPlay & Chiaki)
+         * Exact 8-Byte Little-Endian Base64 for PSPlay & Chiaki
          */
         function computeLittleEndianBase64(accountIdBigInt) {
             const buffer = new ArrayBuffer(8);
             const view = new DataView(buffer);
-            // true = Little-Endian 64-bit unsigned integer
             view.setBigUint64(0, accountIdBigInt, true);
             const bytes = new Uint8Array(buffer);
             let binary = '';
@@ -1067,17 +877,15 @@ export default async function handler(req, res) {
         }
 
         /**
-         * Render Live Resolved Profile & Account ID Dashboard
+         * Render Resolved Profile & Account ID Dashboard
          */
-        function renderResolvedProfile(data, sourceLabel, sourceDesc) {
-            // 1. Source Transparency Banner
-            document.getElementById('source-indicator-label').textContent = sourceLabel;
-            document.getElementById('source-indicator-desc').textContent = sourceDesc;
-
+        function renderResolvedProfile(data) {
             const now = new Date();
+            document.getElementById('lookup-status-text').textContent = `Resolved Profile: ${data.onlineId}`;
+            document.getElementById('lookup-source-tag').textContent = data.sourceLabel;
             document.getElementById('lookup-timestamp').textContent = `Resolved ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
 
-            // 2. Avatar Rendering (Real PSN Avatar URL with Clean Initials SVG Fallback)
+            // Avatar
             const avatarImg = document.getElementById('psn-avatar-img');
             const avatarFallback = document.getElementById('psn-avatar-fallback');
             const initials = data.onlineId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'PS';
@@ -1090,7 +898,7 @@ export default async function handler(req, res) {
                 avatarFallback.classList.remove('hidden');
             }
 
-            // 3. Profile Identity & Badges
+            // Identity, Badges & Bio
             document.getElementById('prof-online-id').textContent = data.onlineId;
 
             const aboutEl = document.getElementById('prof-about-me');
@@ -1099,13 +907,12 @@ export default async function handler(req, res) {
                 aboutEl.classList.remove('italic', 'text-zinc-500');
                 aboutEl.classList.add('text-zinc-300');
             } else {
-                aboutEl.textContent = 'Bio not exposed by public gateway (connect NPSSO Vercel API to view)';
+                aboutEl.textContent = 'No public bio set';
                 aboutEl.classList.add('italic', 'text-zinc-500');
                 aboutEl.classList.remove('text-zinc-300');
             }
 
-            document.getElementById('prof-region-text').textContent = data.region || 'Locale restricted';
-            document.getElementById('prof-gateway-tag').textContent = `source: ${data.gatewayName}`;
+            document.getElementById('prof-region-text').textContent = data.region || 'Region hidden';
 
             const plusBadge = document.getElementById('prof-psplus-badge');
             if (data.isPlus === true) {
@@ -1116,7 +923,7 @@ export default async function handler(req, res) {
                 plusBadge.classList.remove('inline-flex');
             }
 
-            // 4. Presence & Activity
+            // Presence & Activity
             const avatarDot = document.getElementById('avatar-presence-dot');
             const statusDot = document.getElementById('presence-status-dot');
             const statusText = document.getElementById('presence-status-text');
@@ -1156,14 +963,14 @@ export default async function handler(req, res) {
                 avatarDot.classList.add('hidden');
                 statusDot.className = 'w-2 h-2 rounded-full bg-zinc-600';
                 statusPill.className = 'inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500';
-                statusText.textContent = 'Not exposed';
-                activityLabel.textContent = 'Telemetry Status';
+                statusText.textContent = 'Private / Hidden';
+                activityLabel.textContent = 'Activity';
                 platformBadge.classList.add('hidden');
-                gameTitleEl.textContent = 'Not exposed by public gateway';
-                gameSubEl.textContent = 'Deploy NPSSO Vercel API in Settings for live presence';
+                gameTitleEl.textContent = 'Presence hidden by privacy settings';
+                gameSubEl.textContent = 'No public game activity';
             }
 
-            // 5. All 5 Exact 64-Bit Account ID Conversions
+            // Account ID Formats
             const littleEndianHex = computeLittleEndianHex(data.accountIdBigInt);
             const littleEndianBase64 = computeLittleEndianBase64(data.accountIdBigInt);
 
@@ -1173,25 +980,24 @@ export default async function handler(req, res) {
             document.getElementById('id-little-endian').textContent = littleEndianHex;
             document.getElementById('id-base64').textContent = littleEndianBase64;
 
-            // 6. Trophy Summary (Displays real counts if returned, otherwise "Not exposed")
+            // Trophy Summary
             const hasTrophies = data.trophies.total !== null;
-            document.getElementById('trophy-level').textContent = data.trophyLevel !== null ? Number(data.trophyLevel).toLocaleString() : 'N/A';
+            document.getElementById('trophy-level').textContent = data.trophyLevel !== null ? Number(data.trophyLevel).toLocaleString() : '—';
 
             if (data.trophyProgress !== null) {
                 document.getElementById('trophy-progress-bar').style.width = `${data.trophyProgress}%`;
                 document.getElementById('trophy-progress-text').textContent = `${data.trophyProgress}%`;
             } else {
                 document.getElementById('trophy-progress-bar').style.width = '0%';
-                document.getElementById('trophy-progress-text').textContent = 'Not exposed';
+                document.getElementById('trophy-progress-text').textContent = '—';
             }
 
-            document.getElementById('trophy-total').textContent = hasTrophies ? data.trophies.total.toLocaleString() : 'Not exposed';
+            document.getElementById('trophy-total').textContent = hasTrophies ? data.trophies.total.toLocaleString() : '—';
             document.getElementById('trophy-platinum').textContent = hasTrophies ? data.trophies.platinum.toLocaleString() : '—';
             document.getElementById('trophy-gold').textContent = hasTrophies ? data.trophies.gold.toLocaleString() : '—';
             document.getElementById('trophy-silver').textContent = hasTrophies ? data.trophies.silver.toLocaleString() : '—';
             document.getElementById('trophy-bronze').textContent = hasTrophies ? data.trophies.bronze.toLocaleString() : '—';
 
-            // Reveal Dashboard & Record Verified Lookup in History
             profileDashboard.classList.remove('hidden');
             saveToHistory({
                 onlineId: data.onlineId,
@@ -1201,7 +1007,7 @@ export default async function handler(req, res) {
         }
 
         /**
-         * Avatar Image Load / Error Handlers
+         * Avatar Load / Error & SVG Fallback
          */
         function handleAvatarLoad() {
             document.getElementById('psn-avatar-img').classList.remove('hidden');
@@ -1235,19 +1041,19 @@ export default async function handler(req, res) {
             if (isLoading) {
                 submitBtn.disabled = true;
                 submitBtn.classList.add('opacity-70');
-                submitText.textContent = 'Querying PSN...';
+                submitText.textContent = 'Resolving...';
                 profileDashboard.classList.add('hidden');
                 loadingSkeleton.classList.remove('hidden');
             } else {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-70');
-                submitText.textContent = 'Resolve Live ID';
+                submitText.textContent = 'Resolve ID';
                 loadingSkeleton.classList.add('hidden');
             }
         }
 
         /**
-         * Clipboard Copy Helpers (Using document.execCommand for iframe compatibility)
+         * Clipboard Copy Helpers
          */
         function copyElementText(elementId, label) {
             const value = document.getElementById(elementId).textContent.trim();
@@ -1265,7 +1071,7 @@ export default async function handler(req, res) {
 
             const block = [
                 `PSN Online ID: ${username}`,
-                `Decimal Account ID: ${decimal}`,
+                `64-Bit Decimal Account ID: ${decimal}`,
                 `Hexadecimal (Big-Endian): ${hex}`,
                 `0x-Prefixed Hex: ${hex0x}`,
                 `Little-Endian Hex: ${littleEndian}`,
@@ -1336,7 +1142,7 @@ export default async function handler(req, res) {
         }
 
         /**
-         * Verified Lookup History Management
+         * Recent Lookup History (localStorage)
          */
         function saveToHistory(entry) {
             lookupHistory = lookupHistory.filter(item => item.onlineId.toLowerCase() !== entry.onlineId.toLowerCase());
@@ -1366,7 +1172,7 @@ export default async function handler(req, res) {
                 localStorage.removeItem(STORAGE_HISTORY_KEY);
             } catch (e) {}
             renderHistory();
-            showToast('Verified lookup history cleared');
+            showToast('Recent lookup history cleared');
         }
 
         function renderHistory() {
