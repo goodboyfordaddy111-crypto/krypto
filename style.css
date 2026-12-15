@@ -1,12 +1,12 @@
 :root {
   --bg: #000000;
-  --card: #0b0b0e;
-  --panel: #111116;
-  --border: #23232b;
+  --card: #0b0b0f;
+  --panel: #121218;
+  --border: #24242e;
   --text: #f5f5f7;
   --muted: #9a9aa8;
-  --accent: #2563eb;
-  --plus: #eab308;
+  --accent: #0070d1;
+  --plus: #facc15;
   --plat: #60a5fa;
   --gold: #facc15;
   --silver: #cbd5e1;
@@ -94,7 +94,7 @@ button {
 
 .match-btn.active {
   border-color: var(--accent);
-  background: rgba(37, 99, 235, 0.2);
+  background: rgba(0, 112, 209, 0.25);
 }
 
 .card {
@@ -136,13 +136,16 @@ h2 {
 }
 
 .plus-badge {
-  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 3px 8px;
+  letter-spacing: 0.05em;
+  padding: 4px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(234, 179, 8, 0.45);
-  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: rgba(250, 204, 21, 0.14);
   color: var(--plus);
 }
 
@@ -214,7 +217,7 @@ code {
 .progress-track {
   height: 7px;
   border-radius: 999px;
-  background: #1c1c24;
+  background: #1c1c26;
   overflow: hidden;
   margin-bottom: 12px;
 }
@@ -233,14 +236,15 @@ code {
 }
 
 .trophy-pill {
-  background: #0b0b0f;
+  background: #0b0b10;
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 8px;
+  padding: 10px 8px;
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  align-items: center;
+  gap: 4px;
 }
 
 .trophy-pill span {
@@ -252,10 +256,10 @@ code {
   font-size: 1rem;
 }
 
-.trophy-pill.plat strong { color: var(--plat); }
-.trophy-pill.gold strong { color: var(--gold); }
-.trophy-pill.silver strong { color: var(--silver); }
-.trophy-pill.bronze strong { color: var(--bronze); }
+.trophy-pill.plat { color: var(--plat); }
+.trophy-pill.gold { color: var(--gold); }
+.trophy-pill.silver { color: var(--silver); }
+.trophy-pill.bronze { color: var(--bronze); }
 
 @media (max-width: 500px) {
   .info-grid {
